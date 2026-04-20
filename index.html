@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>eManuntung - Portal Layanan Kepegawaian Pemerintah Kota Balikpapan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #4e73df;
+      --secondary: #36b9cc;
+      --dark: #2d2d2d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: #333;
+      background: #f8f9fc;
+    }
+
+    /* NAVBAR */
+    #navbar {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: white; padding: 15px 8%;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .navbar-brand { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+    .navbar-nav { list-style: none; display: flex; gap: 30px; }
+    .navbar-nav a { text-decoration: none; color: #555; font-weight: 600; transition: color 0.3s; }
+    .navbar-nav a:hover { color: var(--primary); }
+    .hamburger { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--primary); }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #4e73df 0%, #224abe 60%, #1a3a9e 100%);
+      display: flex; align-items: center;
+      padding: 100px 8% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .deco-dots {
+      position: absolute; top: 20%; right: 5%;
+      width: 200px; height: 200px;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.15) 2px, transparent 2px);
+      background-size: 20px 20px;
+      border-radius: 50%;
+    }
+
+    .deco-corner {
+      position: absolute; bottom: 0; left: 0;
+      width: 200px; height: 200px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 0 100% 0 0;
+    }
+
+    .hero-container {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 50px; flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .hero-text { flex: 1; min-width: 280px; color: white; }
+    .hero-text h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+    .hero-text p { font-size: 1.1rem; opacity: 0.9; line-height: 1.8; max-width: 500px; }
+
+    .download-btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: white; color: var(--primary);
+      padding: 14px 28px; border-radius: 50px;
+      text-decoration: none; font-weight: 700;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .download-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+    .download-btn i { font-size: 1.8rem; }
+    .download-btn small { font-size: 0.7rem; opacity: 0.7; display: block; }
+    .download-btn strong { font-size: 1rem; }
+
+    /* IPHONE MOCKUP */
+    .iphone-wrap {
+      flex: 1; display: flex; justify-content: center;
+      position: relative; min-width: 300px;
+    }
+
+    .iphone-frame {
+      width: 260px; height: 540px;
+      border: 10px solid #222; border-radius: 45px;
+      background: #000; position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    .iphone-frame::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 130px; height: 22px; background: #222;
+      border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;
+      z-index: 10;
+    }
+
+    .iphone-screen { width: 100%; height: 100%; background: #fff; overflow: hidden; }
+
+    .slider-wrapper {
+      display: flex; width: 400%; height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slide-img { width: 25%; height: 100%; object-fit: cover; }
+
+    .slider-dots {
+      position: absolute; right: -28px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .slider-dots span {
+      width: 8px; height: 8px;
+      background: rgba(255,255,255,0.35); border-radius: 50%;
+      cursor: pointer; transition: 0.3s;
+    }
+    .slider-dots span.active { background: #fff; transform: scale(1.5); }
+
+    /* FITUR */
+    #fitur {
+      padding: 80px 8%; text-align: center;
+      background: #f8f9fc;
+    }
+    .section-title { margin-bottom: 40px; }
+    .section-title .label {
+      color: var(--primary); font-weight: 700; font-size: 0.9rem;
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;
+    }
+    .section-title h2 { font-size: 2rem; font-weight: 800; color: var(--dark); }
+
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px; margin-top: 40px;
+    }
+    .feature-card {
+      background: white; padding: 30px; border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+    .feature-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+    .feature-card h5 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.88rem; color: #777; line-height: 1.7; }
+
+    /* ABOUT */
+    #about { padding: 80px 8%; background: white; }
+    .about-container { display: flex; gap: 60px; align-items: center; flex-wrap: wrap; }
+    .about-img { flex: 1; min-width: 250px; }
+    .about-img-placeholder {
+      background: linear-gradient(135deg, var(--primary), #224abe);
+      height: 350px; border-radius: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: white; font-size: 4rem;
+    }
+    .about-img-placeholder span { font-size: 1rem; margin-top: 10px; font-weight: 600; }
+    .about-text { flex: 1.5; min-width: 280px; }
+    .about-text h2 { font-size: 2rem; font-weight: 800; margin-bottom: 15px; color: var(--dark); }
+    .about-text p { color: #666; line-height: 1.8; margin-bottom: 10px; }
+    .about-list { list-style: none; margin-top: 20px; }
+    .about-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 600; color: #444; }
+    .about-list li i { color: #1cc88a; font-size: 1.1rem; }
+
+    /* DOWNLOAD */
+    #download {
+      padding: 80px 8%; text-align: center;
+      background: linear-gradient(135deg, #4e73df, #224abe);
+      color: white;
+    }
+    #download .section-title .label { color: rgba(255,255,255,0.7); }
+    #download .section-title h2 { color: white; }
+    #download .desc { opacity: 0.85; margin-bottom: 30px; }
+    #download .download-btn { color: var(--primary); }
+
+    /* FOOTER */
+    #footer { background: #1e2240; color: #ccc; padding: 60px 8% 30px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+    .footer-brand h3 { color: white; font-size: 1.3rem; margin-bottom: 10px; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; }
+    .footer-col h4 { color: white; margin-bottom: 15px; font-size: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.88rem; align-items: flex-start; }
+    .footer-col ul li i { margin-top: 3px; color: var(--primary); }
+    .footer-col ul li a { color: #ccc; text-decoration: none; }
+    .footer-col ul li a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; font-size: 0.85rem; }
+    .footer-bottom a { color: var(--primary); text-decoration: none; }
+
+    /* SCROLL TOP */
+    .scroll-top-btn {
+      position: fixed; bottom: 30px; right: 30px;
+      background: var(--primary); color: white;
+      width: 45px; height: 45px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .scroll-top-btn:hover { transform: translateY(-3px); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-text h1 { font-size: 2.2rem; }
+      .hamburger { display: block; }
+      .navbar-nav { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: white; padding: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+      .navbar-nav.open { display: flex; }
+      .hero-container { flex-direction: column; text-align: center; }
+      .slider-dots { flex-direction: row; right: auto; bottom: -40px; top: auto; left: 50%; transform: translateX(-50%); }
+      .about-container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="navbar-brand" href="#home">eManuntung</a>
+  <ul class="navbar-nav" id="nav-menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#fitur">Fitur</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#download">Unduh</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="deco-dots"></div>
+  <div class="deco-corner"></div>
+
+  <div class="hero-container">
+    <div class="hero-text">
+      <h1>eManuntung</h1>
+      <p>Aplikasi Portal Layanan Kepegawaian sebagai Portal Integrasi Aplikasi Penunjang Kerja dan Layanan Kepegawaian di Lingkungan Pemerintah Kota Balikpapan.</p>
+      <a href="#download" class="download-btn">
+        <i class="fab fa-google-play"></i>
+        <span>
+          <small>Download on</small>
+          <strong>Play Store</strong>
+        </span>
+      </a>
+    </div>
+
+    <div class="iphone-wrap">
+      <div class="iphone-frame">
+        <div class="iphone-screen">
+          <div class="slider-wrapper" id="mainSlider">
+            <img src="https://uploads.onecompiler.io/44kmhvu24/44kmhtsw8/screenshot-1.jpg" class="slide-img" alt="Slide 1">
+
+            <img src="https://uploads.onecompiler.io/44kmhvu24/44kmhtsw8/screenshot-2.jpg" class="slide-img" alt="Slide 2">
+
+            <img src="https://uploads.onecompiler.io/44kmhvu24/44kmhtsw8/screenshot-3.jpg" class="slide-img" alt="Slide 3">
+
+            <img src="https://uploads.onecompiler.io/44kmhvu24/44kmhtsw8/screenshot-4.jpg" class="slide-img" alt="Slide 4">
+
+          </div>
+        </div>
+      </div>
+      <div class="slider-dots" id="dotsContainer">
+        <span class="active" onclick="goToSlide(0)"></span>
+        <span onclick="goToSlide(1)"></span>
+        <span onclick="goToSlide(2)"></span>
+        <span onclick="goToSlide(3)"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section id="fitur">
+  <div class="section-title">
+    <p class="label">Fitur</p>
+    <h2>Fitur Unggulan</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+      <h5>eKinerja</h5>
+      <p>Integrasi Aplikasi Pelaporan Kinerja ASN.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+      <h5>eOffice</h5>
+      <p>Integrasi Aplikasi Persuratan Dinamis.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-fingerprint"></i></div>
+      <h5>Presensi Kehadiran</h5>
+      <p>Integrasi Presensi Online berbasis Perangkat GPS Mobile.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+      <h5>Presensi Kegiatan</h5>
+      <p>Integrasi Presensi Kegiatan, Rapat atau Event berbasis GPS Mobile.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-envelope"></i></div>
+      <h5>eMail Kota</h5>
+      <p>Integrasi Akses Akun eMail Pemerintah Kota Balikpapan.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fas fa-users"></i></div>
+      <h5>Simpeg</h5>
+      <p>Integrasi Data Sistem Informasi Kepegawaian milik BKPSDM.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-container">
+    <div class="about-img">
+      <div class="about-img-placeholder">
+        <i class="fas fa-mobile-alt"></i>
+        <span>eManuntung App</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2>Portal Kepegawaian Terintegrasi</h2>
+      <p>eManuntung hadir sebagai solusi digital terpadu untuk mendukung produktivitas dan layanan kepegawaian ASN di lingkungan Pemerintah Kota Balikpapan.</p>
+      <p>Dengan teknologi berbasis mobile, seluruh layanan kepegawaian dapat diakses kapan saja dan di mana saja secara mudah dan efisien.</p>
+      <ul class="about-list">
+        <li><i class="fas fa-check-circle"></i> Akses Mudah via Smartphone</li>
+        <li><i class="fas fa-check-circle"></i> Presensi Berbasis GPS Real-time</li>
+        <li><i class="fas fa-check-circle"></i> Integrasi Multi Aplikasi Kepegawaian</li>
+        <li><i class="fas fa-check-circle"></i> Data Aman &amp; Terenkripsi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="section-title">
+    <p class="label">Unduh</p>
+    <h2>Unduh eManuntung</h2>
+  </div>
+  <p class="desc">Silahkan Unduh Aplikasi eManuntung sesuai dengan Platform Mobile Anda</p>
+  <a href="#" class="download-btn">
+    <i class="fab fa-google-play"></i>
+    <span>
+      <small>Available On</small>
+      <strong>Play Store</strong>
+    </span>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>eManuntung</h3>
+      <p>Aplikasi Portal Layanan Kepegawaian Pemerintah Kota Balikpapan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Alamat</h4>
+      <ul>
+        <li><i class="fas fa-map-marker-alt"></i> Jl. Jenderal Sudirman No.1 RT.13, Kota Balikpapan</li>
+        <li><i class="fas fa-phone"></i> 0542-421500, 421600, 734115</li>
+        <li><i class="fas fa-envelope"></i> admin@balikpapan.go.id</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tautan</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Condition</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <a href="#">eManuntung</a>, All Right Reserved.</p>
+  </div>
+</footer>
+
+<a href="#home" class="scroll-top-btn"><i class="fas fa-arrow-up"></i></a>
+
+<script>
+  // Slider
+  let currentIndex = 0;
+  const totalSlides = 4;
+  const sliderWrapper = document.getElementById('mainSlider');
+  const dots = document.querySelectorAll('#dotsContainer span');
+
+  function goToSlide(index) {
+    if (index >= totalSlides) currentIndex = 0;
+    else if (index < 0) currentIndex = totalSlides - 1;
+    else currentIndex = index;
+
+    // Each slide is 25% of wrapper width (wrapper = 400%)
+    sliderWrapper.style.transform = `translateX(-${currentIndex * 25}%)`;
+
+    dots.forEach(d => d.classList.remove('active'));
+    dots[currentIndex].classList.add('active');
+  }
+
+  setInterval(() => goToSlide(currentIndex + 1), 3000);
+
+  // Navbar scroll shadow
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    navbar.style.boxShadow = window.scrollY > 10
+      ? '0 4px 20px rgba(0,0,0,0.15)'
+      : '0 2px 8px rgba(0,0,0,0.08)';
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('nav-menu').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
